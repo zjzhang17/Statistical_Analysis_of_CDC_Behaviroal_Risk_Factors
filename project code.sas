@@ -169,6 +169,7 @@ if _SMOKER3=4 then _SMOKER34=1; else _SMOKER34=0;
 RUN;
 proc logistic data=biglogistic;
 title 'Multiple Logistic Regression';
+class _RACE _AGE_G _SMOKER3 / param=ref;
 model CVDINFR4(event='1')= AVEDRNK3 _TOTINDA _VEGESU1 _AGE_G SEXVAR _RACE BPHIGH6 TOLDHI3 _SMOKER3 _BMI5 / lackfit;
 where CVDINFR4~=7 and CVDINFR4~=9 and CVDINFR4~=.;
 run;
